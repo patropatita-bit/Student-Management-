@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Student Registration</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(135deg,#667eea,#764ba2);
+}
+
+.container{
+    display:flex;
+    align-items:center;
+    gap:40px;
+
+    background:white;
+    padding:30px;
+    border-radius:20px;
+    box-shadow:0px 10px 30px rgba(0,0,0,0.3);
+
+    animation:fadeIn 1s ease;
+}
+
+/* Anime Image */
+.image-section img{
+    width:300px;
+    animation:float 3s infinite ease-in-out;
+}
+
+/* Form */
+.form-section{
+    width:400px;
+}
+
+.form-section h1{
+    text-align:center;
+    color:#333;
+    margin-bottom:20px;
+}
+
+.input-group{
+    margin-bottom:15px;
+}
+
+.input-group label{
+    display:block;
+    font-weight:bold;
+    margin-bottom:5px;
+}
+
+.input-group input{
+    width:100%;
+    padding:12px;
+    border:2px solid #ddd;
+    border-radius:10px;
+    outline:none;
+    transition:.3s;
+}
+
+.input-group input:focus{
+    border-color:#667eea;
+    box-shadow:0 0 10px rgba(102,126,234,.4);
+}
+
+.submit-btn{
+    width:100%;
+    padding:14px;
+    border:none;
+    border-radius:10px;
+    background:#667eea;
+    color:white;
+    font-size:18px;
+    cursor:pointer;
+    transition:.3s;
+}
+
+.submit-btn:hover{
+    background:#4f5bd5;
+    transform:scale(1.05);
+}
+
+@keyframes float{
+    0%,100%{
+        transform:translateY(0);
+    }
+    50%{
+        transform:translateY(-15px);
+    }
+}
+
+@keyframes fadeIn{
+    from{
+        opacity:0;
+        transform:scale(.8);
+    }
+    to{
+        opacity:1;
+        transform:scale(1);
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+
+    <div class="image-section">
+       <img src="https://i.pinimg.com/originals/0b/10/77/0b1077c7716bffb5934495aa80b65d36.png"
+             alt="Anime Student">
+    </div>
+
+    <div class="form-section">
+
+        <h1>🎓 Student Registration</h1>
+
+        <form action="registerstudent">
+
+            <div class="input-group">
+                <label>Employee ID</label>
+                <input type="number" name="empid" required>
+            </div>
+
+            <div class="input-group">
+                <label>Employee Name</label>
+                <input type="text" name="empname" required>
+            </div>
+
+            <div class="input-group">
+                <label>Employee Age</label>
+                <input type="number" name="empage" required>
+            </div>
+
+            <div class="input-group">
+                <label>Employee Salary</label>
+                <input type="number" name="empSalary" required>
+            </div>
+
+           <button type="submit" class="submit-btn">➕ Register Student</button>
+           
+
+        </form>
+
+    </div>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,173 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Funny Login Page</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(-45deg,#667eea,#764ba2,#6dd5ed,#2193b0);
+    background-size:400% 400%;
+    animation:bg 10s ease infinite;
+}
+
+.container{
+    width:400px;
+    padding:40px;
+    text-align:center;
+
+    background:rgba(255,255,255,0.15);
+    backdrop-filter:blur(15px);
+
+    border-radius:20px;
+    box-shadow:0 8px 32px rgba(0,0,0,.3);
+}
+
+h1{
+    color:white;
+    margin-bottom:30px;
+}
+
+input[type=text],
+input[type=password]{
+    width:100%;
+    padding:15px;
+    margin:12px 0;
+
+    border:none;
+    outline:none;
+
+    border-radius:10px;
+    font-size:16px;
+
+    transition:.3s;
+}
+
+input[type=text]:focus,
+input[type=password]:focus{
+    transform:scale(1.05);
+    box-shadow:0 0 15px cyan;
+}
+
+#loginBtn{
+    position:relative;
+
+    margin-top:20px;
+    padding:15px 35px;
+
+    border:none;
+    border-radius:10px;
+
+    background:linear-gradient(45deg,#00c853,#69f0ae);
+
+    font-size:18px;
+    font-weight:bold;
+
+    cursor:pointer;
+
+    transition:.5s;
+}
+
+.message{
+    color:white;
+    margin-top:15px;
+    font-weight:bold;
+}
+
+@keyframes bg{
+    0%{background-position:0% 50%;}
+    50%{background-position:100% 50%;}
+    100%{background-position:0% 50%;}
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>🔐 LOGIN</h1>
+
+    <form action="login" method="post">
+
+        <input type="text"
+               id="username"
+               name="username"
+               placeholder="Enter Username">
+
+        <input type="password"
+               id="password"
+               name="password"
+               placeholder="Enter Password">
+
+        <br>
+
+        <input type="submit"
+               id="loginBtn"
+               value="LOG IN">
+
+        <div class="message">
+            Fill both fields to catch the Login button 😄
+        </div>
+
+    </form>
+
+</div>
+
+<script>
+
+const username = document.getElementById("username");
+const password = document.getElementById("password");
+const loginBtn = document.getElementById("loginBtn");
+
+function fieldsFilled(){
+    return username.value.trim() !== "" &&
+           password.value.trim() !== "";
+}
+
+loginBtn.addEventListener("mouseover",function(){
+
+    if(!fieldsFilled()){
+
+        let x = Math.random()*300 - 150;
+        let y = Math.random()*200 - 100;
+
+        loginBtn.style.transform =
+            `translate(${x}px,${y}px)`;
+    }
+    else{
+        loginBtn.style.transform =
+            "translate(0,0)";
+    }
+});
+
+username.addEventListener("input",resetButton);
+password.addEventListener("input",resetButton);
+
+function resetButton(){
+
+    if(fieldsFilled()){
+        loginBtn.style.transform =
+            "translate(0,0)";
+    }
+}
+
+</script>
+
+</body>
+</html>
+

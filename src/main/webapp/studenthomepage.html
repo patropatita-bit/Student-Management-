@@ -1,0 +1,351 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Gotham Student Management System</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI',sans-serif;
+}
+
+body{
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:
+    radial-gradient(circle at top,#222,#111,#000);
+    overflow:hidden;
+}
+
+/* Moon */
+
+.moon{
+    position:absolute;
+    top:40px;
+    right:100px;
+
+    width:180px;
+    height:180px;
+
+    border-radius:50%;
+
+    background:#fff8cc;
+
+    box-shadow:
+    0 0 30px white,
+    0 0 80px white;
+}
+
+/* Bat Signal */
+
+.signal{
+    position:absolute;
+
+    top:80px;
+    left:-500px;
+
+    width:700px;
+    height:120px;
+
+    background:
+    linear-gradient(
+    90deg,
+    transparent,
+    rgba(255,255,180,.1),
+    rgba(255,255,180,.5),
+    rgba(255,255,180,.1),
+    transparent);
+
+    transform:rotate(-15deg);
+
+    animation:signalMove 12s linear infinite;
+}
+
+/* Flying Bats */
+
+.bat{
+    position:absolute;
+    font-size:40px;
+    animation:fly 15s linear infinite;
+}
+
+.bat1{
+    top:100px;
+    left:-100px;
+}
+
+.bat2{
+    top:220px;
+    left:-250px;
+    animation-delay:5s;
+}
+
+.bat3{
+    top:160px;
+    left:-400px;
+    animation-delay:8s;
+}
+
+.bat4{
+    top:300px;
+    left:-350px;
+    animation-delay:2s;
+}
+
+@keyframes fly{
+    from{
+        transform:translateX(0);
+    }
+    to{
+        transform:translateX(1900px);
+    }
+}
+
+/* Navbar */
+
+nav{
+    position:fixed;
+
+    top:20px;
+    left:50%;
+
+    transform:translateX(-50%);
+
+    display:flex;
+    gap:20px;
+
+    padding:15px 30px;
+
+    background:rgba(0,0,0,.8);
+
+    border:2px solid #ffd700;
+
+    border-radius:50px;
+
+    box-shadow:
+    0 0 15px #ffd700,
+    0 0 40px rgba(255,215,0,.3);
+
+    z-index:100;
+}
+
+nav a{
+    text-decoration:none;
+    color:#ffd700;
+    font-weight:bold;
+    padding:12px 25px;
+    border-radius:30px;
+    transition:.4s;
+}
+
+nav a:hover{
+    background:#ffd700;
+    color:black;
+    transform:translateY(-4px);
+
+    box-shadow:
+    0 0 20px #ffd700;
+}
+
+/* Main Card */
+
+.container{
+
+    width:700px;
+
+    padding:40px;
+
+    text-align:center;
+
+    background:rgba(15,15,15,.85);
+
+    border:2px solid #ffd700;
+
+    border-radius:25px;
+
+    box-shadow:
+    0 0 25px #ffd700,
+    0 0 60px rgba(255,215,0,.2);
+
+    animation:popup 1s ease;
+
+    z-index:10;
+}
+
+/* Logo */
+
+.icon{
+    font-size:100px;
+    margin-bottom:15px;
+
+    animation:logoGlow 2s infinite alternate;
+}
+
+/* Heading */
+
+h1{
+    color:#ffd700;
+    margin-bottom:25px;
+    font-size:42px;
+
+    text-shadow:
+    0 0 10px #ffd700;
+
+    animation:textGlow 2s infinite alternate;
+}
+
+/* Menu */
+
+.menu{
+    display:flex;
+    flex-direction:column;
+    gap:15px;
+}
+
+.menu a{
+    text-decoration:none;
+
+    color:white;
+
+    font-size:18px;
+    font-weight:bold;
+
+    padding:15px;
+
+    border-radius:12px;
+
+    border:1px solid #ffd700;
+
+    background:#1c1c1c;
+
+    transition:.4s;
+}
+
+.menu a:hover{
+
+    background:#ffd700;
+
+    color:black;
+
+    transform:translateX(10px);
+
+    box-shadow:
+    0 0 25px #ffd700;
+}
+
+/* Animations */
+
+@keyframes popup{
+    from{
+        opacity:0;
+        transform:scale(.6);
+    }
+    to{
+        opacity:1;
+        transform:scale(1);
+    }
+}
+
+@keyframes logoGlow{
+    from{
+        text-shadow:0 0 10px #ffd700;
+    }
+
+    to{
+        text-shadow:
+        0 0 20px #ffd700,
+        0 0 50px #ffd700;
+    }
+}
+
+@keyframes textGlow{
+    from{
+        text-shadow:0 0 10px #ffd700;
+    }
+
+    to{
+        text-shadow:
+        0 0 20px #ffd700,
+        0 0 40px #ffd700;
+    }
+}
+
+@keyframes signalMove{
+    from{
+        left:-600px;
+    }
+
+    to{
+        left:150%;
+    }
+}
+
+</style>
+
+</head>
+
+<body>
+
+<!-- Moon -->
+<div class="moon"></div>
+
+<!-- Bat Signal -->
+<div class="signal"></div>
+
+<!-- Flying Bats -->
+<div class="bat bat1">🦇</div>
+<div class="bat bat2">🦇</div>
+<div class="bat bat3">🦇</div>
+<div class="bat bat4">🦇</div>
+
+<!-- Navbar -->
+
+<nav>
+    <a href="login.html">🔑 LOGIN</a>
+    <a href="logout">🚪 LOGOUT</a>
+</nav>
+
+<!-- Main Card -->
+
+<div class="container">
+
+    <div class="icon">🦇</div>
+
+    <h1>GOTHAM STUDENT MANAGEMENT</h1>
+
+    <div class="menu">
+
+        <a href="registerstudent.html">
+            ➕ REGISTER STUDENT
+        </a>
+
+        <a href="showstudentid.html">
+            👨‍🎓 VIEW STUDENT
+        </a>
+
+        <a href="showallstudent.jsp">
+            ✏️ UPDATE STUDENT
+        </a>
+
+        <a href="#">
+            ❌ DELETE STUDENT
+        </a>
+
+        <a href="showallstudent.jsp">
+            📋 VIEW ALL STUDENTS
+        </a>
+
+    </div>
+
+</div>
+
+</body>
+</html>
+

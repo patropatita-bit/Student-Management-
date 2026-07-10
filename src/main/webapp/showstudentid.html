@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Find Student</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(-45deg,#667eea,#764ba2,#6a11cb,#2575fc);
+    background-size:400% 400%;
+    animation:bgAnimation 10s ease infinite;
+    overflow:hidden;
+}
+
+/* Animated Background */
+@keyframes bgAnimation{
+    0%{
+        background-position:0% 50%;
+    }
+    50%{
+        background-position:100% 50%;
+    }
+    100%{
+        background-position:0% 50%;
+    }
+}
+
+/* Floating Circles */
+body::before,
+body::after{
+    content:'';
+    position:absolute;
+    border-radius:50%;
+    background:rgba(255,255,255,0.15);
+    animation:float 8s infinite ease-in-out;
+}
+
+body::before{
+    width:250px;
+    height:250px;
+    top:10%;
+    left:10%;
+}
+
+body::after{
+    width:180px;
+    height:180px;
+    bottom:10%;
+    right:10%;
+    animation-delay:2s;
+}
+
+@keyframes float{
+    0%,100%{
+        transform:translateY(0px);
+    }
+    50%{
+        transform:translateY(-30px);
+    }
+}
+
+/* Form Card */
+form{
+    width:450px;
+    padding:40px;
+    text-align:center;
+    background:rgba(255,255,255,0.12);
+    backdrop-filter:blur(15px);
+    border:1px solid rgba(255,255,255,0.2);
+    border-radius:25px;
+    box-shadow:0 8px 32px rgba(0,0,0,0.3);
+    animation:cardFloat 3s ease-in-out infinite;
+}
+
+@keyframes cardFloat{
+    0%,100%{
+        transform:translateY(0px);
+    }
+    50%{
+        transform:translateY(-10px);
+    }
+}
+
+h1{
+    color:white;
+    margin:20px 0;
+    font-size:28px;
+}
+
+/* Input Field */
+input[type="number"]{
+    width:100%;
+    padding:15px;
+    border:none;
+    outline:none;
+    border-radius:12px;
+    font-size:18px;
+    text-align:center;
+    transition:0.4s;
+}
+
+input[type="number"]:focus{
+    transform:scale(1.05);
+    box-shadow:0 0 20px cyan;
+}
+
+/* Button */
+input[type="submit"]{
+    width:100%;
+    padding:15px;
+    border:none;
+    border-radius:12px;
+    font-size:20px;
+    font-weight:bold;
+    cursor:pointer;
+    color:white;
+    background:linear-gradient(45deg,#00c6ff,#0072ff);
+    transition:0.4s;
+    box-shadow:0 0 20px rgba(0,114,255,0.5);
+}
+
+input[type="submit"]:hover{
+    transform:translateY(-5px) scale(1.05);
+    box-shadow:0 0 30px cyan;
+}
+
+input[type="submit"]:active{
+    transform:scale(0.95);
+}
+
+.title{
+    color:white;
+    font-size:40px;
+    margin-bottom:20px;
+    text-shadow:0 0 15px white;
+}
+
+</style>
+
+</head>
+<body>
+
+<form action="showsinglestudent.jsp">
+
+<div class="title">
+🔍 Find Student
+</div>
+
+<h1>Enter Student ID</h1>
+
+<input type="number" name="id" placeholder="Enter ID">
+
+<br><br>
+
+<input type="submit" value="Search Student">
+
+</form>
+
+</body>
+</html>
